@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTA - Talep Formu</title>
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header>
+    <h1>MTA Atölye</h1>
+    <nav>
+      <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="katalog.html">Malzemeler</a></li>
+          <li><a href="talep.html" class="aktif">Talep Formu</a></li>
+          <li><a href="hakkinda.html">Hakkında</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h2>Malzeme Talep Formu</h2>
+    <p>Form henüz kayıt yapmaz. Alanlar, talep ekranının tasarımını göstermek için hazırlanmıştır.</p>
+    <form>
+      <p><label for="ad">Ad soyad</label><br>
+      <input type="text" id="ad" name="ad"></p>
+      <p><label for="proje">Proje adı</label><br>
+      <input type="text" id="proje" name="proje"></p>
+      <p><label for="malzeme">Malzeme</label><br>
+      <select id="malzeme" name="malzeme">
+        <option>Arduino Uno</option>
+        <option>Breadboard</option>
+        <option>Tornavida seti</option>
+        <option>Pense</option>
+        <option>Multimetre</option>
+        <option>Kumpas</option>
+      </select></p>
+      <p><label for="adet">Adet</label><br>
+      <input type="number" id="adet" name="adet" min="1" value="1"></p>
+      <p><label for="amac">Kullanım amacı</label><br>
+      <textarea id="amac" name="amac" rows="4"></textarea></p>
+      <button type="button" disabled>Talep gönder (henüz aktif değil)</button>
+    </form>
+  </main>
+  <footer><p>MTA Frontend · Ders projesi</p></footer>
+</body>
+</html>
