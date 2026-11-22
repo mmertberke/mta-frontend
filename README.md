@@ -13,8 +13,6 @@ Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open 
 - Talep formu: henüz kayıt yapmayan form tasarımı.
 - Hakkında: mevcut kapsam ve sonraki çalışmalar.
 
-CSS dersinin tamamı ve JavaScript sunumunun 24. slaytına kadar olan bölüm esas alınmıştır. 24. slayt olaylar bölümünün girişidir; olay dinleyicisi kullanılmamıştır. JavaScript yalnızca değişken, toplama, querySelector, textContent ve classList.add kullanır. Özet sayısı elle tanımlanan örnek kategori sayılarına dayanır; tabloyu otomatik saymaz.
-
-Backend, API bağlantısı, gerçek kullanıcı veya stok verisi içermez. Talep gönderimi ve kalıcı kayıt henüz yoktur. Mevcut platformdan kaynak kod kopyalanmamıştır.
+Örnek verilerle hazırlanmıştır. Talep gönderimi ve kayıt işlemleri henüz aktif değildir.
 
 Depo: https://github.com/mmertberke/mta-frontend
