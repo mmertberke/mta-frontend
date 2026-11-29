@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MTA - Malzemeler</title>
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/uygulama.js" defer></script>
+  <script src="js/katalog.js" defer></script>
 </head>
 <body>
   <header>
@@ -17,10 +19,18 @@
           <li><a href="hakkinda.html">Hakkında</a></li>
       </ul>
     </nav>
+    <button type="button" id="tema">Karanlık</button>
   </header>
   <main>
     <h2>Malzeme Kataloğu</h2>
     <p>Aşağıdaki malzemeler ve adetler tasarımı göstermek için yazılmış örnek bilgilerdir.</p>
+    <section class="bilgi-kutu">
+      <h3>Arduino Uno</h3>
+      <p>Elektronik projelerinde devre ve sensör denemeleri için örnek geliştirme kartı.</p>
+      <button type="button" id="favori">Favoriye ekle</button>
+      <p id="favori-sayisi" role="status">0 favori malzeme</p>
+      <p>Bu seçim yalnızca bu sayfa açıkken tutulur.</p>
+    </section>
     <div class="tablo-kutu">
       <table>
         <caption>Örnek atölye malzemeleri</caption>
@@ -28,15 +38,23 @@
           <tr><th>Malzeme</th><th>Kategori</th><th>Adet</th></tr>
         </thead>
         <tbody>
-          <tr><td>Arduino Uno</td><td>Elektronik</td><td>8</td></tr>
+          <tr id="elektronik"><td>Arduino Uno</td><td>Elektronik</td><td>8</td></tr>
           <tr><td>Breadboard</td><td>Elektronik</td><td>15</td></tr>
-          <tr><td>Tornavida seti</td><td>El aleti</td><td>4</td></tr>
+          <tr id="el-aleti"><td>Tornavida seti</td><td>El aleti</td><td>4</td></tr>
           <tr><td>Pense</td><td>El aleti</td><td>6</td></tr>
-          <tr><td>Multimetre</td><td>Ölçüm</td><td>5</td></tr>
+          <tr id="olcum"><td>Multimetre</td><td>Ölçüm</td><td>5</td></tr>
           <tr><td>Kumpas</td><td>Ölçüm</td><td>3</td></tr>
         </tbody>
       </table>
     </div>
+    <section class="bilgi-kutu">
+      <h2>Malzeme seçerken</h2>
+      <button type="button" id="bilgi-dugmesi">Kullanım bilgilerini göster</button>
+      <div id="kullanim-bilgisi" class="gizli">
+        <p>Arduino Uno ve breadboard devre denemeleri için kullanılabilir. Multimetre elektriksel değerleri, kumpas ise boyutları ölçmek için kullanılır.</p>
+        <p>Malzemeyi seçerken projenin ihtiyacını ve kullanım süresini belirle. Kullanım öncesinde atölye sorumlusundan bilgi al.</p>
+      </div>
+    </section>
     <p><a href="talep.html">Talep formunu incele</a></p>
   </main>
   <footer><p>MTA Frontend · Ders projesi</p></footer>

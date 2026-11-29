@@ -8,11 +8,13 @@ Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open 
 
 ## Sayfalar
 
-- Ana sayfa: tanıtım, örnek malzeme özeti ve süreç.
-- Malzemeler: altı örnek malzemelik tablo.
-- Talep formu: henüz kayıt yapmayan form tasarımı.
+- Ana sayfa: tanıtım, kategori kartları, örnek malzeme özeti ve süreç.
+- Malzemeler: altı örnek malzemelik tablo açılıp kapanan kullanım bilgileri ve Arduino favori seçimi.
+- Talep formu: form taslağı ve formdan bağımsız 1–8 arası örnek adet seçici.
 - Hakkında: mevcut kapsam ve sonraki çalışmalar.
 
 Örnek verilerle hazırlanmıştır. Talep gönderimi ve kayıt işlemleri henüz aktif değildir.
+
+Tüm sayfalarda aydınlık/karanlık görünüm seçilebilir. Tema, favori ve adet seçimi sayfa yenilendiğinde sıfırlanır.
 
 Depo: https://github.com/mmertberke/mta-frontend

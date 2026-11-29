@@ -6,6 +6,7 @@
   <title>MTA - Ana Sayfa</title>
   <link rel="stylesheet" href="css/stil.css">
   <script src="js/uygulama.js" defer></script>
+  <script src="js/anasayfa.js" defer></script>
 </head>
 <body>
   <header>
@@ -18,12 +19,34 @@
           <li><a href="hakkinda.html">Hakkında</a></li>
       </ul>
     </nav>
+    <button type="button" id="tema">Karanlık</button>
   </header>
   <main>
-    <section>
+    <section class="tanitim">
       <h2>Milli Teknoloji Atölyesi</h2>
       <p>Atölyede kullanılan malzemeleri incelemek ve malzeme taleplerini takip etmek için hazırladığım frontend projesi.</p>
       <p id="duyuru">Atölye bilgileri</p>
+      <button type="button" id="duyuru-dugmesi">Talep hazırlama notunu göster</button>
+    </section>
+    <section>
+      <h2>Atölyede neler var?</h2>
+      <div class="kartlar">
+        <section class="kart">
+          <h3>Elektronik</h3>
+          <p>Devre ve prototip çalışmaları için Arduino Uno ve breadboard.</p>
+          <a href="katalog.html#elektronik">Elektronik malzemeler</a>
+        </section>
+        <section class="kart">
+          <h3>El aletleri</h3>
+          <p>Montaj çalışmalarında kullanılan tornavida seti ve pense.</p>
+          <a href="katalog.html#el-aleti">El aletlerini incele</a>
+        </section>
+        <section class="kart">
+          <h3>Ölçüm</h3>
+          <p>Elektriksel ve fiziksel ölçümler için multimetre ve kumpas.</p>
+          <a href="katalog.html#olcum">Ölçüm malzemeleri</a>
+        </section>
+      </div>
     </section>
     <section>
       <h2>Malzeme özeti</h2>
@@ -38,7 +61,7 @@
         <li>Malzeme, adet ve kullanım amacı belirtilir.</li>
         <li>Talep atölye sorumlusu tarafından değerlendirilir.</li>
       </ol>
-      <p>Bu aşamada yalnızca sayfa tasarımları hazırlanmıştır. Gerçek talep gönderilmez.</p>
+      <p>Talep formu taslağını inceleyebilir, örnek adet seçiciyi deneyebilirsin. Gerçek talep gönderilmez.</p>
     </section>
   </main>
   <footer><p>MTA Frontend · Ders projesi</p></footer>

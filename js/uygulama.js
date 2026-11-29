@@ -1,11 +1,11 @@
-const duyuru = document.querySelector("#duyuru");
-duyuru.textContent = "Malzeme kataloğundaki bilgiler örnektir.";
-duyuru.classList.add("vurgu");
+const temaDugmesi = document.querySelector("#tema");
 
-let elektronik = 2;
-let elAleti = 2;
-let olcum = 2;
-let toplam = elektronik + elAleti + olcum;
+temaDugmesi.addEventListener("click", function () {
+    document.body.classList.toggle("karanlik");
 
-const malzemeSayisi = document.querySelector("#malzeme-sayisi");
-malzemeSayisi.textContent = "Katalogda " + toplam + " çeşit örnek malzeme bulunmaktadır.";
+    if (document.body.classList.contains("karanlik")) {
+        temaDugmesi.textContent = "Aydınlık";
+    } else {
+        temaDugmesi.textContent = "Karanlık";
+    }
+});

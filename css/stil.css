@@ -127,9 +127,10 @@ button {
     padding: 10px 24px;
     border: none;
     border-radius: 6px;
-    background-color: var(--zemin);
-    color: var(--metin);
+    background-color: var(--vurgu-renk);
+    color: #14213D;
     font: inherit;
+    cursor: pointer;
 }
 
 footer {
@@ -151,4 +152,86 @@ footer {
         margin: 12px;
         padding: 16px;
     }
+}
+
+/* Ana sayfa ve bilgi alanları */
+.tanitim {
+    padding: 24px;
+    border-left: 4px solid var(--vurgu-renk);
+    background-color: var(--zemin);
+}
+
+.kartlar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.kart, .bilgi-kutu {
+    padding: 20px;
+    border: 1px solid var(--kenar);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.kart h3 {
+    margin-top: 0;
+}
+
+.sayac {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+#sayi {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.gizli {
+    display: none;
+}
+
+button:hover {
+    background-color: #14213D;
+    color: white;
+}
+
+button:disabled {
+    background-color: var(--zemin);
+    color: var(--metin);
+    cursor: default;
+}
+
+button:focus, a:focus {
+    outline: 2px solid var(--vurgu-renk);
+    outline-offset: 3px;
+}
+
+/* Karanlık görünüm */
+body.karanlik {
+    --zemin: #0B1324;
+    --metin: #E5E7EB;
+    --ana-renk: #FCA311;
+    --kenar: #3B4A6B;
+}
+
+body.karanlik main {
+    background-color: #14213D;
+}
+
+body.karanlik header {
+    background-color: #0B1324;
+}
+
+body.karanlik nav a.aktif, body.karanlik nav a:hover,
+body.karanlik th {
+    color: #14213D;
+}
+
+body.karanlik input, body.karanlik select, body.karanlik textarea {
+    background-color: var(--zemin);
+    color: var(--metin);
 }

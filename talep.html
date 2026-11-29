@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MTA - Talep Formu</title>
   <link rel="stylesheet" href="css/stil.css">
+  <script src="js/uygulama.js" defer></script>
+  <script src="js/talep.js" defer></script>
 </head>
 <body>
   <header>
@@ -17,11 +19,24 @@
           <li><a href="hakkinda.html">Hakkında</a></li>
       </ul>
     </nav>
+    <button type="button" id="tema">Karanlık</button>
   </header>
   <main>
     <h2>Malzeme Talep Formu</h2>
     <p>Form henüz kayıt yapmaz. Alanlar, talep ekranının tasarımını göstermek için hazırlanmıştır.</p>
+    <section class="bilgi-kutu">
+      <h3>Örnek adet seçimi: Arduino Uno</h3>
+      <p>Örnek stok: 8 adet. Seçim 1 ile 8 arasında yapılabilir. Bu deneme formdan bağımsızdır.</p>
+      <div class="sayac">
+        <button type="button" id="azalt">Azalt</button>
+        <span id="sayi">1</span>
+        <button type="button" id="artir">Artır</button>
+        <button type="button" id="sifirla">Başa al</button>
+      </div>
+      <p id="adet-mesaji" role="status">Seçilen: 1 adet Arduino Uno.</p>
+    </section>
     <form>
+      <h3>Talep bilgileri</h3>
       <p><label for="ad">Ad soyad</label><br>
       <input type="text" id="ad" name="ad"></p>
       <p><label for="proje">Proje adı</label><br>
