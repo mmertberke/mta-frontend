@@ -2,6 +2,8 @@
 
 Milli Teknoloji Atölyesi için Ağ Tabanlı Programlamaya Giriş dersi kapsamında geliştirilen frontend çalışması.
 
+[Haftalık proje videoları (Google Drive)](https://drive.google.com/drive/folders/1nHqEkPIJDxena66AmqkQlgVIuAqSx3EA)
+
 ## Çalıştırma
 
 Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open with Live Server** seçin. Dosya doğrudan tarayıcıda da açılabilir.
