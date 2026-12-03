@@ -20,5 +20,3 @@ Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open 
 Tüm sayfalarda aydınlık/karanlık görünüm seçilebilir. Tema, favori ve adet seçimi sayfa yenilendiğinde sıfırlanır.
 
 Depo: https://github.com/mmertberke/mta-frontend
-
-[Atölyenin tam malzeme listesi](https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing)
