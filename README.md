@@ -11,7 +11,7 @@ Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open 
 ## Sayfalar
 
 - Ana sayfa: tanıtım, kategori kartları, örnek malzeme özeti ve süreç.
-- Malzemeler: altı örnek malzemelik tablo açılıp kapanan kullanım bilgileri ve Arduino favori seçimi.
+- Malzemeler: altı örnek malzemelik tablo açılıp kapanan kullanım bilgileri ve Jumper kablo seti favori seçimi.
 - Talep formu: form taslağı ve formdan bağımsız 1–8 arası örnek adet seçici.
 - Hakkında: mevcut kapsam ve sonraki çalışmalar.
 
@@ -20,3 +20,5 @@ Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open 
 Tüm sayfalarda aydınlık/karanlık görünüm seçilebilir. Tema, favori ve adet seçimi sayfa yenilendiğinde sıfırlanır.
 
 Depo: https://github.com/mmertberke/mta-frontend
+
+[Atölyenin tam malzeme listesi](https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing)

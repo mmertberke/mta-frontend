@@ -10,7 +10,7 @@ artir.addEventListener("click", function () {
     if (adet < stok) {
         adet = adet + 1;
         ekran.textContent = adet;
-        mesaj.textContent = "Seçilen: " + adet + " adet Arduino Uno.";
+        mesaj.textContent = "Seçilen: " + adet + " adet TÜBİTAK X0524 jumper kablo seti.";
     } else {
         mesaj.textContent = "Örnek stok 8 adet. Daha fazla seçilemez.";
     }
@@ -20,7 +20,7 @@ azalt.addEventListener("click", function () {
     if (adet > 1) {
         adet = adet - 1;
         ekran.textContent = adet;
-        mesaj.textContent = "Seçilen: " + adet + " adet Arduino Uno.";
+        mesaj.textContent = "Seçilen: " + adet + " adet TÜBİTAK X0524 jumper kablo seti.";
     } else {
         mesaj.textContent = "En az 1 adet seçilmelidir.";
     }
@@ -29,5 +29,5 @@ azalt.addEventListener("click", function () {
 sifirla.addEventListener("click", function () {
     adet = 1;
     ekran.textContent = adet;
-    mesaj.textContent = "Seçilen: 1 adet Arduino Uno.";
+    mesaj.textContent = "Seçilen: 1 adet TÜBİTAK X0524 jumper kablo seti.";
 });

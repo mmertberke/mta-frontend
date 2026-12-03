@@ -1,5 +1,5 @@
 const duyuru = document.querySelector("#duyuru");
-duyuru.textContent = "Malzeme kataloğundaki bilgiler örnektir.";
+duyuru.textContent = "Katalog atölyenin malzeme listesinden hazırlanmıştır.";
 duyuru.classList.add("vurgu");
 
 let elektronik = 2;

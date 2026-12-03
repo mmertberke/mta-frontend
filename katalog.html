@@ -23,27 +23,39 @@
   </header>
   <main>
     <h2>Malzeme Kataloğu</h2>
-    <p>Aşağıdaki malzemeler ve adetler tasarımı göstermek için yazılmış örnek bilgilerdir.</p>
+    <p>Atölye listesinden seçilen altı malzeme ve etiket kodları. <a href="https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing">Tam malzeme listesi (Google E-Tablolar)</a></p>
     <section class="bilgi-kutu">
-      <h3>Arduino Uno</h3>
-      <p>Elektronik projelerinde devre ve sensör denemeleri için örnek geliştirme kartı.</p>
+      <h3>TÜBİTAK X0524 jumper kablo seti</h3>
+      <p>Elektronik projelerinde devre ve sensör denemeleri için bağlantı kablosu seti.</p>
       <button type="button" id="favori">Favoriye ekle</button>
       <p id="favori-sayisi" role="status">0 favori malzeme</p>
       <p>Bu seçim yalnızca bu sayfa açıkken tutulur.</p>
     </section>
+    <h3>Kategori seç</h3>
+    <div class="sayac">
+      <button type="button" id="sec-tumu">Tümü</button>
+      <button type="button" id="sec-elektronik">Elektronik</button>
+      <button type="button" id="sec-el-aleti">El aletleri</button>
+      <button type="button" id="sec-olcum">Ölçüm</button>
+    </div>
+    <p id="filtre-bilgisi" role="status">Tüm kategoriler gösteriliyor.</p>
     <div class="tablo-kutu">
       <table>
         <caption>Örnek atölye malzemeleri</caption>
         <thead>
-          <tr><th>Malzeme</th><th>Kategori</th><th>Adet</th></tr>
+          <tr><th>Kod</th><th>Malzeme</th><th>Kategori</th></tr>
         </thead>
-        <tbody>
-          <tr id="elektronik"><td>Arduino Uno</td><td>Elektronik</td><td>8</td></tr>
-          <tr><td>Breadboard</td><td>Elektronik</td><td>15</td></tr>
-          <tr id="el-aleti"><td>Tornavida seti</td><td>El aleti</td><td>4</td></tr>
-          <tr><td>Pense</td><td>El aleti</td><td>6</td></tr>
-          <tr id="olcum"><td>Multimetre</td><td>Ölçüm</td><td>5</td></tr>
-          <tr><td>Kumpas</td><td>Ölçüm</td><td>3</td></tr>
+        <tbody id="grup-elektronik">
+          <tr id="elektronik"><td>EE-001-06</td><td>TÜBİTAK X0524 jumper kablo seti</td><td>Elektronik</td></tr>
+          <tr><td>EE-002-01</td><td>Duracell AA kalem pil</td><td>Elektronik</td></tr>
+          </tbody>
+        <tbody id="grup-el-aleti">
+          <tr id="el-aleti"><td>AE-001-04</td><td>İzeltaş yan keski</td><td>El aleti</td></tr>
+          <tr><td>AE-002-05</td><td>İzeltaş kargaburun</td><td>El aleti</td></tr>
+          </tbody>
+        <tbody id="grup-olcum">
+          <tr id="olcum"><td>EN-004-01</td><td>UNI-T dijital multimetre</td><td>Ölçüm</td></tr>
+          <tr><td>EN-003-01</td><td>UNI-T dijital pens ampermetre</td><td>Ölçüm</td></tr>
         </tbody>
       </table>
     </div>
@@ -51,7 +63,7 @@
       <h2>Malzeme seçerken</h2>
       <button type="button" id="bilgi-dugmesi">Kullanım bilgilerini göster</button>
       <div id="kullanim-bilgisi" class="gizli">
-        <p>Arduino Uno ve breadboard devre denemeleri için kullanılabilir. Multimetre elektriksel değerleri, kumpas ise boyutları ölçmek için kullanılır.</p>
+        <p>Jumper kablolar devre bağlantıları için kullanılır. Pens ampermetre, iletkenden geçen akımı ölçmeye yarar.</p>
         <p>Malzemeyi seçerken projenin ihtiyacını ve kullanım süresini belirle. Kullanım öncesinde atölye sorumlusundan bilgi al.</p>
       </div>
     </section>
