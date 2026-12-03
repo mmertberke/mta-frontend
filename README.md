@@ -1,22 +1,30 @@
-# MTA Frontend
+# Milli Teknoloji Atölyesi – Malzeme Takip Frontend
 
-Milli Teknoloji Atölyesi için Ağ Tabanlı Programlamaya Giriş dersi kapsamında geliştirilen frontend çalışması.
+Ağ Tabanlı Programlamaya Giriş dersi için geliştirilen bu proje, öğrencinin atölyedeki malzemeleri incelemesini ve bir malzeme talebinde hangi bilgilerin gerektiğini görmesini sağlar. Katalog ve sayfa etkileşimleri tarayıcıda çalışır. Talep ve ürün kayıt ekranları henüz taslak aşamasındadır.
 
 [Haftalık proje videoları (Google Drive)](https://drive.google.com/drive/folders/1nHqEkPIJDxena66AmqkQlgVIuAqSx3EA)
 
 ## Çalıştırma
 
-Bu klasörü VS Code ile açın. `index.html` dosyasına sağ tıklayıp **Open with Live Server** seçin. Dosya doğrudan tarayıcıda da açılabilir.
+1. Proje klasörünü VS Code ile açın.
+2. Live Server eklentisiyle `index.html` dosyasına sağ tıklayıp **Open with Live Server** seçin.
+3. Açılan ana sayfadan **Malzemeler** bölümüne geçin. Live Server kullanmadan denemek için `index.html` dosyasını doğrudan tarayıcıda da açabilirsiniz.
 
-## Sayfalar
+## Sayfalar ve mevcut durum
 
-- Ana sayfa: tanıtım, kategori kartları, örnek malzeme özeti ve süreç.
-- Malzemeler: altı örnek malzemelik tablo açılıp kapanan kullanım bilgileri ve Jumper kablo seti favori seçimi.
-- Talep formu: form taslağı ve formdan bağımsız 1–8 arası örnek adet seçici.
-- Hakkında: mevcut kapsam ve sonraki çalışmalar.
+| Sayfa | Ne yapılabilir? |
+| --- | --- |
+| [Ana sayfa](index.html) | Kategori kartlarıyla katalogdaki ilgili satıra gidilir. Duyuru düğmesi talep hazırlama notunu gösterir. |
+| [Malzemeler](katalog.html) | Atölye listesinden seçilen altı malzemenin adı ve etiket kodu görülür. Tablo kategoriye göre süzülür. Jumper kablo seti favoriye eklenip çıkarılabilir. Tam listeye bu sayfadan ulaşılır. |
+| [Talep formu](talep.html) | Proje, malzeme, adet ve kullanım amacı girilebilir. Formdan bağımsız sayaçta 1–8 sınırı denenebilir. Gönderme düğmesi pasiftir. |
+| [Hakkında](hakkinda.html) | Projenin amacı, yapılan çalışmalar ve sonraki adımlar açıklanır. |
 
-Örnek verilerle hazırlanmıştır. Talep gönderimi ve kayıt işlemleri henüz aktif değildir.
+Yerel geliştirme sürümünde rol seçimi, talepler tablosu ve ürün yönetim formunun HTML taslakları da hazırlanmıştır.
 
-Tüm sayfalarda aydınlık/karanlık görünüm seçilebilir. Tema, favori ve adet seçimi sayfa yenilendiğinde sıfırlanır.
+## Uygulama yapısı
 
-Depo: https://github.com/mmertberke/mta-frontend
+Sayfalar HTML ile hazırlanmıştır. Ortak [CSS dosyası](css/stil.css) menüyü, kategori kartlarını, tablo ve form görünümünü düzenler. Menüde Flexbox, ana sayfadaki kartlarda Grid kullanılır. Ortak [tema kodu](js/uygulama.js) tüm sayfalarda aydınlık ve karanlık görünüm arasında geçiş sağlar.
+
+[Katalog kodu](js/katalog.js) seçilen kategoriye göre tablodaki satır gruplarını gösterir veya gizler. Malzeme adları ve kodları HTML tablosuna elle aktarılmıştır. [Adet seçici](js/talep.js) her tıklamada alt ve üst sınırı kontrol eder. Sekiz adetlik sınır, sayaç için kullanılan örnek bir değerdir.
+
+Tema, favori ve seçilen adet sayfa yenilendiğinde sıfırlanır. Sıradaki katalog çalışması, malzemeleri JavaScript dizisinden listelemek ve ad veya etiket koduyla aramaktır.
