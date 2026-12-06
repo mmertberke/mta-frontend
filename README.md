@@ -18,8 +18,9 @@ Ağ Tabanlı Programlamaya Giriş dersi için geliştirilen bu proje, öğrencin
 | [Malzemeler](katalog.html) | Atölye listesinden seçilen altı malzemenin adı ve etiket kodu görülür. Tablo kategoriye göre süzülür. Jumper kablo seti favoriye eklenip çıkarılabilir. Tam listeye bu sayfadan ulaşılır. |
 | [Talep formu](talep.html) | Proje, malzeme, adet ve kullanım amacı girilebilir. Formdan bağımsız sayaçta 1–8 sınırı denenebilir. Gönderme düğmesi pasiftir. |
 | [Hakkında](hakkinda.html) | Projenin amacı, yapılan çalışmalar ve sonraki adımlar açıklanır. |
-
-Yerel geliştirme sürümünde rol seçimi, talepler tablosu ve ürün yönetim formunun HTML taslakları da hazırlanmıştır.
+| [Rol seçimi](giris.html) | Her rol için ilgili sayfaya bağlantı sunar. |
+| [Talepler](talepler.html) | Talep tablosunun boş hâlini gösterir. |
+| [Ürün yönetimi](urun-yonetimi.html) | Ürün bilgileri girilebilir ve form temizlenebilir. Kaydetme düğmesi pasiftir. |
 
 ## Uygulama yapısı
 

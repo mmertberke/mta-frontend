@@ -235,3 +235,14 @@ body.karanlik input, body.karanlik select, body.karanlik textarea {
     background-color: var(--zemin);
     color: var(--metin);
 }
+
+.marka {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.marka img {
+    padding: 4px;
+    background-color: white;
+}
