@@ -1,33 +1,67 @@
-let adet = 1;
-const stok = 8;
-const ekran = document.querySelector("#sayi");
-const artir = document.querySelector("#artir");
-const azalt = document.querySelector("#azalt");
-const sifirla = document.querySelector("#sifirla");
-const mesaj = document.querySelector("#adet-mesaji");
+const form = document.querySelector("form");
+const malzeme = document.querySelector("#malzeme");
+const adet = document.querySelector("#adet");
+const liste = document.querySelector("#secilenler");
+const mesaj = document.querySelector("#mesaj");
+const secimler = [];
 
-artir.addEventListener("click", function () {
-    if (adet < stok) {
-        adet = adet + 1;
-        ekran.textContent = adet;
-        mesaj.textContent = "Seçilen: " + adet + " adet TÜBİTAK X0524 jumper kablo seti.";
-    } else {
-        mesaj.textContent = "Örnek stok 8 adet. Daha fazla seçilemez.";
+function listeyiGoster() {
+    liste.textContent = "";
+    secimler.forEach(function (urun, sira) {
+        const satir = document.createElement("li");
+        satir.textContent = urun.ad + " · " + urun.adet + " adet ";
+        const cikar = document.createElement("button");
+        cikar.type = "button";
+        cikar.textContent = "Çıkar";
+        cikar.addEventListener("click", function () {
+            secimler.splice(sira, 1);
+            listeyiGoster();
+            mesaj.textContent = urun.ad + " çıkarıldı.";
+        });
+        satir.appendChild(cikar);
+        liste.appendChild(satir);
+    });
+}
+
+document.querySelector("#ekle").addEventListener("click", function () {
+    const miktar = Number(adet.value);
+    if (!Number.isSafeInteger(miktar) || miktar < 1) {
+        mesaj.textContent = "Adet için pozitif bir tam sayı girin.";
+        return;
     }
+    const onceki = secimler.find(function (urun) {
+        return urun.ad === malzeme.value;
+    });
+    const toplam = miktar + (onceki ? onceki.adet : 0);
+    if (!Number.isSafeInteger(toplam) || (malzeme.selectedIndex === 0 && toplam > 8)) {
+        mesaj.textContent = "Adet sınırı aşıldı. Kablo seti için örnek sınır 8 adettir.";
+        return;
+    }
+    if (onceki) {
+        onceki.adet = toplam;
+    } else {
+        secimler.push({ ad: malzeme.value, adet: miktar });
+    }
+    listeyiGoster();
+    mesaj.textContent = malzeme.value + " listeye eklendi.";
 });
 
-azalt.addEventListener("click", function () {
-    if (adet > 1) {
-        adet = adet - 1;
-        ekran.textContent = adet;
-        mesaj.textContent = "Seçilen: " + adet + " adet TÜBİTAK X0524 jumper kablo seti.";
-    } else {
-        mesaj.textContent = "En az 1 adet seçilmelidir.";
+form.addEventListener("submit", function (olay) {
+    olay.preventDefault();
+    const ad = form.elements.ad.value.trim();
+    const proje = form.elements.proje.value.trim();
+    const amac = form.elements.amac.value.trim();
+    if (!ad || !proje || !amac || secimler.length === 0) {
+        mesaj.textContent = "Ad, proje ve kullanım amacını doldurun ve en az bir malzeme ekleyin.";
+        return;
     }
-});
-
-sifirla.addEventListener("click", function () {
-    adet = 1;
-    ekran.textContent = adet;
-    mesaj.textContent = "Seçilen: 1 adet TÜBİTAK X0524 jumper kablo seti.";
+    try {
+        const kayitlar = JSON.parse(localStorage.getItem("mta-talepler") || "[]");
+        kayitlar.push({ ad, proje, amac, malzemeler: secimler, durum: "Bekliyor" });
+        localStorage.setItem("mta-talepler", JSON.stringify(kayitlar));
+    } catch {
+        mesaj.textContent = "Talep tarayıcıya kaydedilemedi.";
+        return;
+    }
+    window.location.href = "talepler.html";
 });

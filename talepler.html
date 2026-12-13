@@ -6,6 +6,7 @@
   <title>MTA - Talepler</title>
   <link rel="stylesheet" href="css/stil.css">
   <script src="js/uygulama.js" defer></script>
+  <script src="js/talepler.js" defer></script>
 </head>
 <body>
   <header>
@@ -25,11 +26,14 @@
   </header>
   <main>
     <h2>Talepler</h2>
+    <div class="tablo-kutu">
     <table>
       <caption>Talep listesi</caption>
-      <thead><tr><th>Malzeme</th><th>Adet</th><th>Durum</th></tr></thead>
-      <tbody><tr><td colspan="3">Henüz kayıtlı talep yok.</td></tr></tbody>
+      <thead><tr><th>Ad soyad</th><th>Proje</th><th>Malzemeler ve adetler</th><th>Kullanım amacı</th><th>Durum</th></tr></thead>
+      <tbody id="kayitlar"></tbody>
     </table>
+    </div>
+    <p id="bilgi" role="status"></p>
   </main>
   <footer><p>MTA Frontend · Ders projesi</p></footer>
 </body>
