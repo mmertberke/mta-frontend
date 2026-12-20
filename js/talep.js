@@ -4,6 +4,20 @@ const adet = document.querySelector("#adet");
 const liste = document.querySelector("#secilenler");
 const mesaj = document.querySelector("#mesaj");
 const secimler = [];
+const urunler = urunleriOku();
+for (const urun of urunler) {
+    if (urun.stok > 0) malzeme.add(new Option(urun.ad + " · " + urun.kod, urun.kod));
+}
+if (urunler.some(u => u.kod === parametre.get("kod") && u.stok > 0)) {
+    malzeme.value = parametre.get("kod");
+}
+function stokGoster() {
+    const urun = urunler.find(u => u.kod === malzeme.value);
+    bul("#kalan").textContent = urun ? "Örnek stok: " + urun.stok : "Stokta malzeme yok.";
+    bul("#ekle").disabled = !urun;
+}
+malzeme.onchange = stokGoster;
+stokGoster();
 
 function listeyiGoster() {
     liste.textContent = "";
@@ -29,21 +43,22 @@ document.querySelector("#ekle").addEventListener("click", function () {
         mesaj.textContent = "Adet için pozitif bir tam sayı girin.";
         return;
     }
+    const secilen = urunler.find(u => u.kod === malzeme.value);
     const onceki = secimler.find(function (urun) {
-        return urun.ad === malzeme.value;
+        return urun.kod === malzeme.value;
     });
     const toplam = miktar + (onceki ? onceki.adet : 0);
-    if (!Number.isSafeInteger(toplam) || (malzeme.selectedIndex === 0 && toplam > 8)) {
-        mesaj.textContent = "Adet sınırı aşıldı. Kablo seti için örnek sınır 8 adettir.";
+    if (!Number.isSafeInteger(toplam) || toplam > secilen.stok) {
+        mesaj.textContent = "Adet sınırı aşıldı. Seçilen ürünün stok miktarını kontrol edin.";
         return;
     }
     if (onceki) {
         onceki.adet = toplam;
     } else {
-        secimler.push({ ad: malzeme.value, adet: miktar });
+        secimler.push({ kod: secilen.kod, ad: secilen.ad, adet: miktar });
     }
     listeyiGoster();
-    mesaj.textContent = malzeme.value + " listeye eklendi.";
+    mesaj.textContent = secilen.ad + " listeye eklendi.";
 });
 
 form.addEventListener("submit", function (olay) {
@@ -56,6 +71,11 @@ form.addEventListener("submit", function (olay) {
         return;
     }
     try {
+        const guncel = urunleriOku();
+        if (secimler.some(s => !guncel.some(u => u.kod === s.kod && u.ad === s.ad && u.stok >= s.adet))) {
+            mesaj.textContent = "Katalog değişti. Sayfayı yenileyip seçimi kontrol edin.";
+            return;
+        }
         const kayitlar = JSON.parse(localStorage.getItem("mta-talepler") || "[]");
         kayitlar.push({ ad, proje, amac, malzemeler: secimler, durum: "Bekliyor" });
         localStorage.setItem("mta-talepler", JSON.stringify(kayitlar));

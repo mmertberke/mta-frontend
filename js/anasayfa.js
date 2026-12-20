@@ -1,17 +1,11 @@
-const duyuru = document.querySelector("#duyuru");
-duyuru.textContent = "Katalog atölyenin malzeme listesinden hazırlanmıştır.";
-duyuru.classList.add("vurgu");
-
-let elektronik = 2;
-let elAleti = 2;
-let olcum = 2;
-let toplam = elektronik + elAleti + olcum;
-
-const malzemeSayisi = document.querySelector("#malzeme-sayisi");
-malzemeSayisi.textContent = "Katalogda " + toplam + " çeşit örnek malzeme bulunmaktadır.";
-
-const duyuruDugmesi = document.querySelector("#duyuru-dugmesi");
-
-duyuruDugmesi.addEventListener("click", function () {
-    duyuru.textContent = "Talep hazırlarken malzeme adını, adedi ve kullanım amacını belirt.";
-});
+const talepler = oku("mta-talepler");
+bul("#cesit").textContent = urunleriOku().length;
+bul("#bekleyen").textContent = talepler.filter(t => t.durum === "Bekliyor").length;
+bul("#onay").textContent = talepler.filter(t => t.durum === "Onaylandı").length;
+bul("#duyuru-dugmesi").onclick = () => {
+    bul("#duyuru").hidden = !bul("#duyuru").hidden;
+};
+if (!ogrenci) {
+    bul("#basla").href = "talepler.html";
+    bul("#basla").textContent = "Talepleri incele";
+}

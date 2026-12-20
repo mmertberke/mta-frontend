@@ -17,12 +17,13 @@
           <li><a href="katalog.html">Malzemeler</a></li>
           <li><a href="talep.html" class="aktif">Talep Formu</a></li>
           <li><a href="hakkinda.html">Hakkında</a></li>
-          <li><a href="giris.html">Rol seçimi</a></li>
+
           <li><a href="talepler.html">Talepler</a></li>
           <li><a href="urun-yonetimi.html">Ürün yönetimi</a></li>
       </ul>
     </nav>
-    <button type="button" id="tema">Karanlık</button>
+    <a id="rol" href="giris.html">Rol seçimi</a>
+    <button type="button" id="tema">Koyu tema</button>
   </header>
   <main>
     <h2>Malzeme Talep Formu</h2>
@@ -35,13 +36,7 @@
       <input type="text" id="proje" name="proje" required></p>
       <p><label for="malzeme">Malzeme</label><br>
       <select id="malzeme" name="malzeme">
-        <option>TÜBİTAK X0524 jumper kablo seti</option>
-        <option>Duracell AA kalem pil</option>
-        <option>İzeltaş yan keski</option>
-        <option>İzeltaş kargaburun</option>
-        <option>UNI-T dijital multimetre</option>
-        <option>UNI-T dijital pens ampermetre</option>
-      </select></p>
+        </select><br><span id="kalan"></span></p>
       <p><label for="adet">Adet</label><br>
       <input type="number" id="adet" name="adet" min="1" step="1" value="1"></p>
       <button type="button" id="ekle">Malzemeyi ekle</button>
@@ -52,6 +47,6 @@
       <p id="mesaj" role="status"></p>
     </form>
   </main>
-  <footer><p>MTA Frontend · Ders projesi</p></footer>
+  <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>
 </body>
 </html>

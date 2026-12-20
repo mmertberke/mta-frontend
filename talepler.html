@@ -17,16 +17,17 @@
           <li><a href="katalog.html">Malzemeler</a></li>
           <li><a href="talep.html">Talep Formu</a></li>
           <li><a href="hakkinda.html">Hakkında</a></li>
-          <li><a href="giris.html">Rol seçimi</a></li>
+
           <li><a href="talepler.html" class="aktif">Talepler</a></li>
           <li><a href="urun-yonetimi.html">Ürün yönetimi</a></li>
       </ul>
     </nav>
-    <button type="button" id="tema">Karanlık</button>
+    <a id="rol" href="giris.html">Rol seçimi</a>
+    <button type="button" id="tema">Koyu tema</button>
   </header>
   <main>
     <h2>Talepler</h2>
-    <div class="tablo-kutu">
+    <label>Durum filtresi <select id="durum"><option value="">Tümü</option><option>Bekliyor</option><option>Onaylandı</option><option>Reddedildi</option><option>Teslim edildi</option></select></label><div class="tablo-kutu">
     <table>
       <caption>Talep listesi</caption>
       <thead><tr><th>Ad soyad</th><th>Proje</th><th>Malzemeler ve adetler</th><th>Kullanım amacı</th><th>Durum</th></tr></thead>
@@ -35,6 +36,6 @@
     </div>
     <p id="bilgi" role="status"></p>
   </main>
-  <footer><p>MTA Frontend · Ders projesi</p></footer>
+  <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>
 </body>
 </html>

@@ -17,56 +17,31 @@
           <li><a href="katalog.html">Malzemeler</a></li>
           <li><a href="talep.html">Talep Formu</a></li>
           <li><a href="hakkinda.html">Hakkında</a></li>
-          <li><a href="giris.html">Rol seçimi</a></li>
+
           <li><a href="talepler.html">Talepler</a></li>
           <li><a href="urun-yonetimi.html">Ürün yönetimi</a></li>
       </ul>
     </nav>
-    <button type="button" id="tema">Karanlık</button>
+    <a id="rol" href="giris.html">Rol seçimi</a>
+    <button type="button" id="tema">Koyu tema</button>
   </header>
   <main>
     <section class="tanitim">
-      <h2>Milli Teknoloji Atölyesi</h2>
-      <p>Atölyede kullanılan malzemeleri incelemek ve malzeme taleplerini takip etmek için hazırladığım frontend projesi.</p>
-      <p id="duyuru">Atölye bilgileri</p>
-      <button type="button" id="duyuru-dugmesi">Talep hazırlama notunu göster</button>
+      <p>Milli Teknoloji Atölyesi</p>
+      <h2>Malzeme takibi</h2>
+      <a class="buton" id="basla" href="katalog.html">Kataloğu aç</a>
+      <button id="duyuru-dugmesi">Talep nasıl hazırlanır?</button>
+      <p id="duyuru" hidden>Malzemeyi ve adedi seçip listeye ekleyin. Projenizi ve kullanım amacını yazıp kaydedin.</p>
     </section>
-    <section>
-      <h2>Atölyede neler var?</h2>
-      <div class="kartlar">
-        <section class="kart">
-          <h3>Elektronik</h3>
-          <p>Devre ve prototip çalışmaları için TÜBİTAK X0524 jumper kablo seti ve kalem pil.</p>
-          <a href="katalog.html#elektronik">Elektronik malzemeler</a>
-        </section>
-        <section class="kart">
-          <h3>El aletleri</h3>
-          <p>Montaj çalışmalarında kullanılan yan keski ve kargaburun.</p>
-          <a href="katalog.html#el-aleti">El aletlerini incele</a>
-        </section>
-        <section class="kart">
-          <h3>Ölçüm</h3>
-          <p>Elektriksel ve fiziksel ölçümler için multimetre ve pens ampermetre.</p>
-          <a href="katalog.html#olcum">Ölçüm malzemeleri</a>
-        </section>
-      </div>
-    </section>
-    <section>
-      <h2>Malzeme özeti</h2>
-      <p>Elektronik, el aleti ve ölçüm malzemeleri katalogda yer alır.</p>
-      <p id="malzeme-sayisi">Malzeme bilgisi hazırlanıyor.</p>
-      <a href="katalog.html">Malzemeleri incele</a>
-    </section>
-    <section>
-      <h2>Talep süreci</h2>
-      <ol>
-        <li>Katalogdan ihtiyaç duyulan malzeme incelenir.</li>
-        <li>Malzeme, adet ve kullanım amacı belirtilir.</li>
-        <li>Talep atölye sorumlusu tarafından değerlendirilir.</li>
-      </ol>
-      <p>Malzemeleri seçip talebini bu tarayıcıda kaydedebilir ve Talepler sayfasında inceleyebilirsin.</p>
-    </section>
+    <h2>Atölye özeti</h2>
+    <div class="kartlar">
+      <a href="katalog.html">Malzeme çeşidi<strong id="cesit"></strong></a>
+      <a href="talepler.html?durum=Bekliyor">Bekleyen talep<strong id="bekleyen"></strong></a>
+      <a href="talepler.html?durum=Onaylandı">Teslim bekleyen<strong id="onay"></strong></a>
+    </div>
+    <h2>Kategoriler</h2>
+    <div class="sayac"><a href="katalog.html#elektronik">Elektronik</a><a href="katalog.html#el-aleti">El aletleri</a><a href="katalog.html#olcum">Ölçüm</a></div>
   </main>
-  <footer><p>MTA Frontend · Ders projesi</p></footer>
+  <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>
 </body>
 </html>

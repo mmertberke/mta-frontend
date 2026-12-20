@@ -17,52 +17,22 @@
           <li><a href="katalog.html" class="aktif">Malzemeler</a></li>
           <li><a href="talep.html">Talep Formu</a></li>
           <li><a href="hakkinda.html">Hakkında</a></li>
-          <li><a href="giris.html">Rol seçimi</a></li>
+
           <li><a href="talepler.html">Talepler</a></li>
           <li><a href="urun-yonetimi.html">Ürün yönetimi</a></li>
       </ul>
     </nav>
-    <button type="button" id="tema">Karanlık</button>
+    <a id="rol" href="giris.html">Rol seçimi</a>
+    <button type="button" id="tema">Koyu tema</button>
   </header>
   <main>
-    <h2>Malzeme Kataloğu</h2>
-    <p>Atölye listesinden seçilen altı malzeme ve etiket kodları. <a href="https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing">Tam malzeme listesi (Google E-Tablolar)</a></p>
-    <section class="bilgi-kutu">
-      <h3>TÜBİTAK X0524 jumper kablo seti</h3>
-      <p>Elektronik projelerinde devre ve sensör denemeleri için bağlantı kablosu seti.</p>
-      <button type="button" id="favori">Favoriye ekle</button>
-      <p id="favori-sayisi" role="status">0 favori malzeme</p>
-      <p>Bu seçim yalnızca bu sayfa açıkken tutulur.</p>
-    </section>
-    <h3>Kategori seç</h3>
+    <h2>Malzeme kataloğu</h2>
     <div class="sayac">
-      <button type="button" id="sec-tumu">Tümü</button>
-      <button type="button" id="sec-elektronik">Elektronik</button>
-      <button type="button" id="sec-el-aleti">El aletleri</button>
-      <button type="button" id="sec-olcum">Ölçüm</button>
+      <label>Ad veya etiket kodu<input type="search" id="ara" placeholder="Örn. multimetre veya EN-004"></label>
+      <label>Kategori<select id="kategori"><option value="">Tümü</option><option>Elektronik</option><option>El aleti</option><option>Ölçüm</option></select></label>
+      <button id="temizle">Temizle</button>
     </div>
-    <p id="filtre-bilgisi" role="status">Tüm kategoriler gösteriliyor.</p>
-    <div class="tablo-kutu">
-      <table>
-        <caption>Örnek atölye malzemeleri</caption>
-        <thead>
-          <tr><th>Kod</th><th>Malzeme</th><th>Kategori</th></tr>
-        </thead>
-        <tbody id="grup-elektronik">
-          <tr id="elektronik"><td>EE-001-06</td><td>TÜBİTAK X0524 jumper kablo seti</td><td>Elektronik</td></tr>
-          <tr><td>EE-002-01</td><td>Duracell AA kalem pil</td><td>Elektronik</td></tr>
-          </tbody>
-        <tbody id="grup-el-aleti">
-          <tr id="el-aleti"><td>AE-001-04</td><td>İzeltaş yan keski</td><td>El aleti</td></tr>
-          <tr><td>AE-002-05</td><td>İzeltaş kargaburun</td><td>El aleti</td></tr>
-          </tbody>
-        <tbody id="grup-olcum">
-          <tr id="olcum"><td>EN-004-01</td><td>UNI-T dijital multimetre</td><td>Ölçüm</td></tr>
-          <tr><td>EN-003-01</td><td>UNI-T dijital pens ampermetre</td><td>Ölçüm</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <section class="bilgi-kutu">
+    <p id="sonuc" role="status"></p><div class="tablo-kutu"><table><thead><tr><th>Kod</th><th>Malzeme</th><th>Kategori</th><th>Örnek stok</th><th>İşlemler</th></tr></thead><tbody id="urunler"></tbody></table></div><p><a href="https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing">Tam malzeme listesi (Google E-Tablolar)</a></p>    <section class="bilgi-kutu">
       <h2>Malzeme seçerken</h2>
       <button type="button" id="bilgi-dugmesi">Kullanım bilgilerini göster</button>
       <div id="kullanim-bilgisi" class="gizli">
@@ -70,8 +40,7 @@
         <p>Malzemeyi seçerken projenin ihtiyacını ve kullanım süresini belirle. Kullanım öncesinde atölye sorumlusundan bilgi al.</p>
       </div>
     </section>
-    <p><a href="talep.html">Talep formunu incele</a></p>
   </main>
-  <footer><p>MTA Frontend · Ders projesi</p></footer>
+  <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>
 </body>
 </html>

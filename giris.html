@@ -16,22 +16,22 @@
           <li><a href="katalog.html">Malzemeler</a></li>
           <li><a href="talep.html">Talep Formu</a></li>
           <li><a href="hakkinda.html">Hakkında</a></li>
-          <li><a href="giris.html" class="aktif">Rol seçimi</a></li>
+
           <li><a href="talepler.html">Talepler</a></li>
           <li><a href="urun-yonetimi.html">Ürün yönetimi</a></li>
       </ul>
     </nav>
-    <button type="button" id="tema">Karanlık</button>
+    <a id="rol" href="giris.html">Rol seçimi</a>
+    <button type="button" id="tema">Koyu tema</button>
   </header>
   <main>
-    <h2>Rol seçimi</h2>
-    <p>İncelemek istediğiniz ekranı seçin.</p>
-    <ul>
-      <li>Öğrenci: <a href="katalog.html">Malzemeleri incele</a></li>
-      <li>Koordinatör: <a href="talepler.html">Talepleri incele</a></li>
-      <li>Atölye çalışanı: <a href="urun-yonetimi.html">Ürün bilgileri</a></li>
-    </ul>
+    <h2>Rol seçimi</h2><p>Demo için bir görünüm seçin. Aynı tarayıcıdaki kayıtlar tüm rollerde ortaktır.</p>
+    <div class="kartlar">
+      <button data-rol="Öğrenci">Öğrenci<br>Talep oluştur</button>
+      <button data-rol="Koordinatör">Koordinatör<br>Talepleri değerlendir</button>
+      <button data-rol="Çalışan">Atölye çalışanı<br>Stok ve teslim işlemleri</button>
+    </div>
   </main>
-  <footer><p>MTA Frontend · Ders projesi</p></footer>
+  <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>
 </body>
 </html>

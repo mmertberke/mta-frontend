@@ -6,6 +6,7 @@
   <title>MTA - Ürün yönetimi</title>
   <link rel="stylesheet" href="css/stil.css">
   <script src="js/uygulama.js" defer></script>
+  <script src="js/yonetim.js" defer></script>
 </head>
 <body>
   <header>
@@ -16,12 +17,13 @@
           <li><a href="katalog.html">Malzemeler</a></li>
           <li><a href="talep.html">Talep Formu</a></li>
           <li><a href="hakkinda.html">Hakkında</a></li>
-          <li><a href="giris.html">Rol seçimi</a></li>
+
           <li><a href="talepler.html">Talepler</a></li>
           <li><a href="urun-yonetimi.html" class="aktif">Ürün yönetimi</a></li>
       </ul>
     </nav>
-    <button type="button" id="tema">Karanlık</button>
+    <a id="rol" href="giris.html">Rol seçimi</a>
+    <button type="button" id="tema">Koyu tema</button>
   </header>
   <main>
     <h2>Ürün yönetimi</h2>
@@ -32,10 +34,11 @@
       <p><label for="kategori">Kategori</label><br><select id="kategori" required><option value="">Kategori seçin</option><option>Elektronik</option><option>El aleti</option><option>Ölçüm</option></select></p>
       <p><label for="stok">Stok adedi</label><br><input id="stok" type="number" min="0" step="1" required></p>
       <p><label for="aciklama">Açıklama</label><br><textarea id="aciklama"></textarea></p>
-      <button type="button" disabled>Kaydet (henüz aktif değil)</button>
+      <button type="submit" id="kaydet">Ürün ekle</button>
       <button type="reset">Formu temizle</button>
     </form>
+  <p id="mesaj" role="status"></p><div class="tablo-kutu"><table><thead><tr><th>Kod</th><th>Ürün</th><th>Kategori</th><th>Örnek stok</th><th>İşlemler</th></tr></thead><tbody id="urunler"></tbody></table></div>
   </main>
-  <footer><p>MTA Frontend · Ders projesi</p></footer>
+  <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>
 </body>
 </html>

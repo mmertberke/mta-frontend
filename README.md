@@ -1,6 +1,6 @@
 # Milli Teknoloji Atölyesi – Malzeme Takip Frontend
 
-Ağ Tabanlı Programlamaya Giriş dersi için geliştirilen bu proje, öğrencinin atölyedeki malzemeleri incelemesini ve bir malzeme talebinde hangi bilgilerin gerektiğini görmesini sağlar. Katalog ve sayfa etkileşimleri tarayıcıda çalışır. Talepler tarayıcıya kaydedilir. Ürün yönetim formu taslak aşamasındadır.
+Ağ Tabanlı Programlamaya Giriş dersinde geliştirilen bu frontend, malzeme talebini seçimden teslime kadar örnek verilerle gösterir.
 
 [Haftalık proje videoları (Google Drive)](https://drive.google.com/drive/folders/1nHqEkPIJDxena66AmqkQlgVIuAqSx3EA)
 
@@ -10,22 +10,13 @@ Ağ Tabanlı Programlamaya Giriş dersi için geliştirilen bu proje, öğrencin
 2. Live Server eklentisiyle `index.html` dosyasına sağ tıklayıp **Open with Live Server** seçin.
 3. Açılan ana sayfadan **Malzemeler** bölümüne geçin. Live Server kullanmadan denemek için `index.html` dosyasını doğrudan tarayıcıda da açabilirsiniz.
 
-## Sayfalar ve mevcut durum
+## Kullanım
 
-| Sayfa | Ne yapılabilir? |
-| --- | --- |
-| [Ana sayfa](index.html) | Kategori kartlarıyla katalogdaki ilgili satıra gidilir. Duyuru düğmesi talep hazırlama notunu gösterir. |
-| [Malzemeler](katalog.html) | Atölye listesinden seçilen altı malzemenin adı ve etiket kodu görülür. Tablo kategoriye göre süzülür. Jumper kablo seti favoriye eklenip çıkarılabilir. Tam listeye bu sayfadan ulaşılır. |
-| [Talep formu](talep.html) | Malzemeler adediyle eklenip çıkarılır. Ad, proje ve kullanım amacı doldurulunca talep kaydedilir. |
-| [Hakkında](hakkinda.html) | Projenin amacı, yapılan çalışmalar ve sonraki adımlar açıklanır. |
-| [Rol seçimi](giris.html) | Her rol için ilgili sayfaya bağlantı sunar. |
-| [Talepler](talepler.html) | Kaydedilen talepleri malzemeleri ve durumlarıyla listeler. |
-| [Ürün yönetimi](urun-yonetimi.html) | Ürün bilgileri girilebilir ve form temizlenebilir. Kaydetme düğmesi pasiftir. |
+1. Öğrenci görünümünde Malzemeler sayfasında ad veya etiket kodu arayın. Kategoriyi seçip **Talep et** ile forma geçin.
+2. Adedi girip **Malzemeyi ekle** düğmesine basın. Proje, ad soyad ve kullanım amacını doldurup kaydedin.
+3. Rol seçimini açıp Koordinatör görünümünde bekleyen talebi onaylayın veya reddedin.
+4. Çalışan görünümünde Talepler sayfasından onaylı kaydı teslim edin. Ürün yönetiminde benzersiz kodla malzeme ekleyebilir, düzenleyebilir veya silebilirsiniz.
 
-## Uygulama yapısı
+## Veriler
 
-Sayfalar HTML ile hazırlanmıştır. Ortak [CSS dosyası](css/stil.css) menüyü, kategori kartlarını, tablo ve form görünümünü düzenler. Menüde Flexbox, ana sayfadaki kartlarda Grid kullanılır. Ortak [tema kodu](js/uygulama.js) tüm sayfalarda aydınlık ve karanlık görünüm arasında geçiş sağlar.
-
-[Katalog kodu](js/katalog.js) seçilen kategoriye göre tablodaki satır gruplarını gösterir veya gizler. Malzeme adları ve kodları HTML tablosuna elle aktarılmıştır. [Talep formu](js/talep.js) pozitif tam sayı kontrolü yapar. Jumper kablo seti için talep başına örnek sınır sekiz adettir.
-
-Kaydedilen talepler localStorage içinde tutulur ve aynı tarayıcı ve site adresinde yenilemeden sonra da görünür. Sıradaki katalog çalışması, malzemeleri JavaScript dizisinden listelemek ve ad veya etiket koduyla aramaktır.
+Ürünler, talepler ve tema aynı tarayıcı ve site adresinde localStorage içinde tutulur. Rol sekmeye özeldir ve demo amaçlıdır. Önceki talepler kayıt anındaki malzeme bilgilerini korur. Örnek stok talep başına üst sınırdır. Teslim işlemi yalnızca talebin durumunu günceller.
