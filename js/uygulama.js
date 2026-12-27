@@ -99,3 +99,24 @@ bul("#tema").onclick = () => {
     temaUygula(koyu);
     localStorage.setItem("mta-tema", koyu ? "koyu" : "acik");
 };
+
+// Dar ekranda her hücrenin yanında kendi sütun adı görünür.
+function satirEkle(tablo, degerler, konum = -1) {
+    const satir = tablo.insertRow(konum);
+    const basliklar = tablo.closest("table").tHead.rows[0].cells;
+    degerler.forEach((deger, i) => {
+        const hucre = satir.insertCell();
+        hucre.dataset.baslik = basliklar[i].textContent;
+        hucre.textContent = deger;
+    });
+    return satir.cells;
+}
+
+function aramaMetni(metin) {
+    return metin.toLocaleLowerCase("tr").replaceAll("ı", "i")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+
+window.addEventListener("pageshow", olay => {
+    if (olay.persisted) location.reload();
+});

@@ -27,10 +27,23 @@
   </header>
   <main>
     <h2>Talepler</h2>
-    <label>Durum filtresi <select id="durum"><option value="">Tümü</option><option>Bekliyor</option><option>Onaylandı</option><option>Reddedildi</option><option>Teslim edildi</option></select></label><div class="tablo-kutu">
+    <div class="sayac">
+      <label>Talep ara<input type="search" id="arama" placeholder="Ad, proje, ürün veya kod"></label>
+      <label>Durum filtresi <select id="durum"><option value="">Tümü</option><option>Bekliyor</option><option>Onaylandı</option><option>Reddedildi</option><option>Teslim edildi</option></select></label>
+    </div>
+    <section id="rapor" hidden aria-labelledby="rapor-baslik">
+      <div class="rapor-ust">
+        <h3 id="rapor-baslik">Malzeme özeti</h3>
+        <button type="button" id="yazdir">Yazdır / PDF kaydet</button>
+      </div>
+      <p id="toplam" role="status"></p>
+      <div id="grafik"></div>
+      <small>Grafik, listelenen taleplerde en çok istenen beş malzemeyi gösterir. Adetler stoktan düşülmez.</small>
+    </section>
+    <div class="tablo-kutu">
     <table>
       <caption>Talep listesi</caption>
-      <thead><tr><th>Ad soyad</th><th>Proje</th><th>Malzemeler ve adetler</th><th>Kullanım amacı</th><th>Durum</th></tr></thead>
+      <thead><tr><th>Talep sahibi</th><th>Proje</th><th>Malzemeler ve adetler</th><th>Kullanım amacı</th><th>Durum</th></tr></thead>
       <tbody id="kayitlar"></tbody>
     </table>
     </div>

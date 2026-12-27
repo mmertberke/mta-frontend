@@ -8,12 +8,16 @@ const urunler = urunleriOku();
 for (const urun of urunler) {
     if (urun.stok > 0) malzeme.add(new Option(urun.ad + " · " + urun.kod, urun.kod));
 }
-if (urunler.some(u => u.kod === parametre.get("kod") && u.stok > 0)) {
+if (parametre.has("kod")) {
     malzeme.value = parametre.get("kod");
+    if (!malzeme.value) {
+        malzeme.add(new Option("Seçilen ürün artık mevcut değil", ""), 0);
+        malzeme.value = "";
+    }
 }
 function stokGoster() {
     const urun = urunler.find(u => u.kod === malzeme.value);
-    bul("#kalan").textContent = urun ? "Örnek stok: " + urun.stok : "Stokta malzeme yok.";
+    bul("#kalan").textContent = urun ? "Örnek stok: " + urun.stok : malzeme.options.length > 1 ? "Başka bir ürün seçin." : "Stokta malzeme yok.";
     bul("#ekle").disabled = !urun;
 }
 malzeme.onchange = stokGoster;
@@ -21,9 +25,26 @@ stokGoster();
 
 function listeyiGoster() {
     liste.textContent = "";
+    mesaj.textContent = "";
     secimler.forEach(function (urun, sira) {
         const satir = document.createElement("li");
-        satir.textContent = urun.ad + " · " + urun.adet + " adet ";
+        const etiket = document.createElement("span");
+        etiket.textContent = urun.kod + " · " + urun.ad;
+        satir.append(etiket);
+        const stok = urunler.find(u => u.kod === urun.kod).stok;
+        const azalt = dugme(satir, "−", () => {
+            urun.adet--;
+            listeyiGoster();
+        });
+        azalt.disabled = urun.adet <= 1;
+        azalt.setAttribute("aria-label", urun.ad + " azalt");
+        satir.append(urun.adet + " adet");
+        const artir = dugme(satir, "+", () => {
+            urun.adet++;
+            listeyiGoster();
+        });
+        artir.disabled = urun.adet >= stok;
+        artir.setAttribute("aria-label", urun.ad + " artır");
         const cikar = document.createElement("button");
         cikar.type = "button";
         cikar.textContent = "Çıkar";
@@ -57,6 +78,7 @@ document.querySelector("#ekle").addEventListener("click", function () {
     } else {
         secimler.push({ kod: secilen.kod, ad: secilen.ad, adet: miktar });
     }
+    adet.value = 1;
     listeyiGoster();
     mesaj.textContent = secilen.ad + " listeye eklendi.";
 });
@@ -76,9 +98,12 @@ form.addEventListener("submit", function (olay) {
             mesaj.textContent = "Katalog değişti. Sayfayı yenileyip seçimi kontrol edin.";
             return;
         }
-        const kayitlar = JSON.parse(localStorage.getItem("mta-talepler") || "[]");
-        kayitlar.push({ ad, proje, amac, malzemeler: secimler, durum: "Bekliyor" });
-        localStorage.setItem("mta-talepler", JSON.stringify(kayitlar));
+        const kayitlar = oku("mta-talepler");
+        const tarih = new Date().toISOString();
+        const gecmis = [{ tarih, rol, durum: "Bekliyor" }];
+        kayitlar.push({ tarih, gecmis, ad, proje, amac, malzemeler: secimler, durum: "Bekliyor" });
+        sakla("mta-talepler", kayitlar);
+        form.querySelector("button[type=submit]").disabled = true;
     } catch {
         mesaj.textContent = "Talep tarayıcıya kaydedilemedi.";
         return;

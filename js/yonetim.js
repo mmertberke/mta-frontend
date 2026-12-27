@@ -9,7 +9,14 @@ function kaydet(yeniListe, bilgi) {
             mesaj.textContent = "Ürünler başka bir sekmede değişti. Sayfayı yenileyin.";
             return;
         }
+        const favoriler = oku("mta-favoriler");
+        const yeniFavoriler = favoriler.filter(kod => yeniListe.some(u => u.kod === kod));
+        if (duzenlenen && yeniListe.length === urunler.length && favoriler.includes(duzenlenen.kod)) {
+            const yeniKod = yeniListe[urunler.indexOf(duzenlenen)].kod;
+            if (!yeniFavoriler.includes(yeniKod)) yeniFavoriler.push(yeniKod);
+        }
         sakla("mta-urunler", yeniListe);
+        sakla("mta-favoriler", yeniFavoriler);
     } catch {
         mesaj.textContent = "Ürünler kaydedilemedi.";
         return;
@@ -23,12 +30,9 @@ function kaydet(yeniListe, bilgi) {
 function listele() {
     const tablo = bul("#urunler");
     tablo.replaceChildren();
+    bul("#bos").hidden = urunler.length > 0;
     urunler.forEach(urun => {
-        const satir = tablo.insertRow();
-        for (const deger of [urun.kod, urun.ad, urun.kategori, urun.stok]) {
-            satir.insertCell().textContent = deger;
-        }
-        const alan = satir.insertCell();
+        const alan = satirEkle(tablo, [urun.kod, urun.ad, urun.kategori, urun.stok, ""])[4];
         dugme(alan, "Düzenle", () => {
             duzenlenen = urun;
             bul("#kod").value = urun.kod;
