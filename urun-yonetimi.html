@@ -31,13 +31,15 @@
       <p>Etiket kodu, malzeme adı, kategori ve stok zorunludur. Stok için sıfır veya pozitif bir tam sayı girin.</p>
       <p><label for="kod">Etiket kodu</label><br><input id="kod" type="text" required></p>
       <p><label for="urun">Malzeme adı</label><br><input id="urun" type="text" required></p>
-      <p><label for="kategori">Kategori</label><br><select id="kategori" required><option value="">Kategori seçin</option><option>Elektronik</option><option>El aleti</option><option>Ölçüm</option></select></p>
+      <p><label for="kategori">Kategori</label><br><select id="kategori" required><option value="">Kategori seçin</option></select></p>
       <p><label for="stok">Stok adedi</label><br><input id="stok" type="number" min="0" step="1" required></p>
       <p><label for="aciklama">Açıklama</label><br><textarea id="aciklama"></textarea></p>
       <button type="submit" id="kaydet">Ürün ekle</button>
       <button type="reset">Formu temizle</button>
     </form>
-  <p id="mesaj" role="status"></p><div class="tablo-kutu"><table><thead><tr><th>Kod</th><th>Ürün</th><th>Kategori</th><th>Örnek stok</th><th>İşlemler</th></tr></thead><tbody id="urunler"></tbody></table></div>
+  <p id="mesaj" role="status"></p>
+    <label>Ürün ara<input id="urun-ara" type="search" placeholder="Ad, kategori veya kod"></label>
+    <div class="tablo-kutu"><table><thead><tr><th>Kod</th><th>Ürün</th><th>Kategori</th><th>Örnek stok</th><th>İşlemler</th></tr></thead><tbody id="urunler"></tbody></table></div>
     <p id="bos" hidden>Katalog boş. İlk ürünü yukarıdaki formdan ekleyin.</p>
   </main>
   <footer>Milli Teknoloji Atölyesi · Ders projesi</footer>

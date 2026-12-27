@@ -157,3 +157,8 @@ details small { border-left: 2px solid var(--vurgu); padding-left: 8px; margin-t
     tr, #rapor { break-inside: avoid; }
     [data-durum] { color: black !important; }
 }
+
+#kategoriler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 10px; }
+#kategoriler a { border: 1px solid var(--kenar); border-radius: 8px; padding: 12px; text-decoration: none; }
+#kategoriler a:hover { background: var(--zemin); }
+#malzeme { text-overflow: ellipsis; }

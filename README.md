@@ -10,6 +10,12 @@ Ağ Tabanlı Programlamaya Giriş dersinde geliştirilen bu frontend, malzeme ta
 2. Live Server eklentisiyle `index.html` dosyasına sağ tıklayıp **Open with Live Server** seçin.
 3. Açılan ana sayfadan **Malzemeler** bölümüne geçin. Tüm işlemleri aynı tarayıcı ve adres üzerinden deneyin.
 
+## Katalog
+
+İlk açılışta 11 kategoride 100 ürün çeşidi bulunur. Stoklar örnektir. Ana sayfadaki kategori bağlantıları kataloğu filtreler. Arama kutusunda ad, kod veya kategori kullanılabilir. Örneğin `Arduino Uno` veya `RO-021` aynı kartı bulur. İlk 15 sonuçtan sonra **Daha fazla göster** ile devam edebilirsiniz.
+
+Önceki sürümden geçerken 94 yeni çeşit bir kez eklenir. Aynı kod veya adla kayıtlı ürünler korunur. Daha önce yapılan düzenlemeler nedeniyle tarayıcınızdaki toplam farklı olabilir.
+
 ## Kullanım
 
 1. Öğrenci görünümünde Malzemeler sayfasında ad veya etiket kodu arayın. Kategoriyi seçip **Talep et** ile forma geçin.

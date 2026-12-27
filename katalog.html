@@ -28,12 +28,14 @@
   <main>
     <h2>Malzeme kataloğu</h2>
     <div class="sayac">
-      <label>Ad veya etiket kodu<input type="search" id="ara" placeholder="Örn. multimetre veya EN-004"></label>
-      <label>Kategori<select id="kategori"><option value="">Tümü</option><option>Elektronik</option><option>El aleti</option><option>Ölçüm</option></select></label>
+      <label>Ad, kategori veya kod<input type="search" id="ara" placeholder="Örn. multimetre veya EN-004"></label>
+      <label>Kategori<select id="kategori"><option value="">Tümü</option></select></label>
       <label><input id="favoriler" type="checkbox"> Favorilerim</label>
       <button id="temizle">Temizle</button>
     </div>
-    <p id="sonuc" role="status"></p><div class="tablo-kutu"><table><thead><tr><th>Kod</th><th>Malzeme</th><th>Kategori</th><th>Örnek stok</th><th>İşlemler</th></tr></thead><tbody id="urunler"></tbody></table></div><p><a href="https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing">Tam malzeme listesi (Google E-Tablolar)</a></p>    <section class="bilgi-kutu">
+    <p id="sonuc" role="status"></p><div class="tablo-kutu"><table><thead><tr><th>Kod</th><th>Malzeme</th><th>Kategori</th><th>Örnek stok</th><th>İşlemler</th></tr></thead><tbody id="urunler"></tbody></table></div>
+    <button id="devam" type="button" hidden>Daha fazla göster</button>
+    <p><a href="https://docs.google.com/spreadsheets/d/1kr5-DTMb3olMieVpD61YZRI9RdYYd-hu/edit?usp=sharing">Tam malzeme listesi (Google E-Tablolar)</a></p>    <section class="bilgi-kutu">
       <h2>Malzeme seçerken</h2>
       <button type="button" id="bilgi-dugmesi">Kullanım bilgilerini göster</button>
       <div id="kullanim-bilgisi" class="gizli">

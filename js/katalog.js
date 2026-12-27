@@ -14,16 +14,19 @@ bilgiDugmesi.addEventListener("click", function () {
 const kategori = bul("#kategori");
 const ara = bul("#ara");
 const favoriler = new Set(oku("mta-favoriler"));
-kategori.value = {"#elektronik":"Elektronik", "#el-aleti":"El aleti", "#olcum":"Ölçüm"}[location.hash] || "";
+kategori.value = kategoriler.find(ad => "#" + kategoriKodu(ad) === location.hash) || "";
+let sinir = 15;
 
 function katalog() {
     const tablo = bul("#urunler");
     tablo.replaceChildren();
-    const aranan = aramaMetni(ara.value);
+    let toplam = 0;
     for (const urun of urunleriOku()) {
         if (kategori.value && kategori.value !== urun.kategori) continue;
-        if (!aramaMetni(urun.ad).includes(aranan) && !aramaMetni(urun.kod).includes(aranan)) continue;
+        if (!eslesiyor(urun, ara.value)) continue;
         if (bul("#favoriler").checked && !favoriler.has(urun.kod)) continue;
+        toplam++;
+        if (toplam > sinir) continue;
         const hucreler = satirEkle(tablo, [urun.kod, urun.ad, urun.kategori, urun.stok || "Tükendi", ""]);
         if (urun.aciklama) hucreler[1].append(document.createElement("br"), urun.aciklama);
         const islemler = hucreler[4];
@@ -41,15 +44,24 @@ function katalog() {
             islemler.append(link);
         }
     }
-    bul("#sonuc").textContent = tablo.rows.length ? tablo.rows.length + " malzeme" : "Eşleşen malzeme bulunamadı.";
+    bul("#devam").hidden = toplam <= sinir;
+    bul("#sonuc").textContent = toplam ? tablo.rows.length + " / " + toplam + " malzeme" : "Eşleşen malzeme bulunamadı.";
 }
-bul("#favoriler").onchange = katalog;
-ara.oninput = katalog;
-kategori.onchange = katalog;
+function filtrele() {
+    sinir = 15;
+    katalog();
+}
+bul("#devam").onclick = () => {
+    sinir += 15;
+    katalog();
+};
+bul("#favoriler").onchange = filtrele;
+ara.oninput = filtrele;
+kategori.onchange = filtrele;
 bul("#temizle").onclick = () => {
     bul("#favoriler").checked = false;
     kategori.value = "";
     ara.value = "";
-    katalog();
+    filtrele();
 };
 katalog();

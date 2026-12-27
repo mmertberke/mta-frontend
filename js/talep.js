@@ -5,9 +5,26 @@ const liste = document.querySelector("#secilenler");
 const mesaj = document.querySelector("#mesaj");
 const secimler = [];
 const urunler = urunleriOku();
-for (const urun of urunler) {
-    if (urun.stok > 0) malzeme.add(new Option(urun.ad + " · " + urun.kod, urun.kod));
+function secenekler() {
+    const sorgu = bul("#malzeme-ara").value;
+    const onceki = malzeme.value;
+    malzeme.replaceChildren();
+    for (const urun of urunler) {
+        if (urun.stok > 0 && eslesiyor(urun, sorgu)) {
+            malzeme.add(new Option(urun.ad + " · " + urun.kod, urun.kod));
+        }
+    }
+    if ([...malzeme.options].some(o => o.value === onceki)) malzeme.value = onceki;
+    else if (sorgu && malzeme.options.length > 1) {
+        malzeme.add(new Option("Malzeme seçin", ""), 0);
+        malzeme.value = "";
+    }
 }
+bul("#malzeme-ara").oninput = () => {
+    secenekler();
+    stokGoster();
+};
+secenekler();
 if (parametre.has("kod")) {
     malzeme.value = parametre.get("kod");
     if (!malzeme.value) {
@@ -17,7 +34,7 @@ if (parametre.has("kod")) {
 }
 function stokGoster() {
     const urun = urunler.find(u => u.kod === malzeme.value);
-    bul("#kalan").textContent = urun ? "Örnek stok: " + urun.stok : malzeme.options.length > 1 ? "Başka bir ürün seçin." : "Stokta malzeme yok.";
+    bul("#kalan").textContent = urun ? "Örnek stok: " + urun.stok : malzeme.options.length > 1 ? "Başka bir ürün seçin." : bul("#malzeme-ara").value ? "Stokta eşleşen ürün yok." : "Stokta malzeme yok.";
     bul("#ekle").disabled = !urun;
 }
 malzeme.onchange = stokGoster;

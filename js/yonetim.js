@@ -30,8 +30,10 @@ function kaydet(yeniListe, bilgi) {
 function listele() {
     const tablo = bul("#urunler");
     tablo.replaceChildren();
-    bul("#bos").hidden = urunler.length > 0;
-    urunler.forEach(urun => {
+    const sonuc = urunler.filter(u => eslesiyor(u, bul("#urun-ara").value));
+    bul("#bos").hidden = sonuc.length > 0;
+    bul("#bos").textContent = urunler.length ? "Eşleşen ürün yok." : "Katalog boş.";
+    sonuc.forEach(urun => {
         const alan = satirEkle(tablo, [urun.kod, urun.ad, urun.kategori, urun.stok, ""])[4];
         dugme(alan, "Düzenle", () => {
             duzenlenen = urun;
@@ -52,6 +54,7 @@ function listele() {
     });
 }
 
+bul("#urun-ara").oninput = listele;
 form.onreset = () => {
     duzenlenen = null;
     bul("#kaydet").textContent = "Ürün ekle";
